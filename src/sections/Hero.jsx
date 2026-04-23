@@ -4,7 +4,7 @@ import img2 from "../assets/img1.jpg";
 import img3 from "../assets/img2.jpg";
 import img4 from "../assets/img3.jpg";
 import img5 from "../assets/img5.jpg";
-import img6 from "../assets/img6.jpg";
+import img7 from "../assets/img7.jpg";
 
 const Hero = () => {
   const [active, setActive] = useState(0);
@@ -12,7 +12,7 @@ const Hero = () => {
   const heroImg = [
     { imgFirst: img1, imgSecond: img2 },
     { imgFirst: img3, imgSecond: img4 },
-    { imgFirst: img5, imgSecond: img6 },
+    { imgFirst: img5, imgSecond: img7 },
   ];
 
   // CHANGE 1: auto-play every 4 seconds

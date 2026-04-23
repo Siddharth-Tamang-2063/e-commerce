@@ -14,7 +14,8 @@ import {
   Bell,
   Gift,
 } from "lucide-react";
-
+import { Link } from "react-router-dom";
+import usecart from "../Products/cart";
 const countries = [
   { code: "US", name: "United States", flag: "🇺🇸" },
   { code: "NP", name: "Nepal", flag: "🇳🇵" },
@@ -48,8 +49,8 @@ function useClickOutside(ref, handler) {
 }
 
 export default function Navbar() {
+  const cart = usecart((state) => state.cart);
   const [query, setQuery] = useState("");
-  const [cartCount] = useState(3);
   const [selectedCountry, setSelectedCountry] = useState(countries[1]);
   const [countryOpen, setCountryOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
@@ -168,19 +169,17 @@ export default function Navbar() {
             </div>
 
             {/* Cart */}
-            <button
-              onClick={() => alert("Cart clicked!")}
-              className="relative flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-all duration-150 font-medium"
-            >
-              <ShoppingCart size={18} />
-              <span className="hidden lg:block">Cart</span>
-              {cartCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-amber-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center leading-none">
-                  {cartCount}
-                </span>
-              )}
-            </button>
-
+            <Link to="/cart">
+              <button className="relative flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-all duration-150 font-medium">
+                <ShoppingCart size={18} />
+                <span className="hidden lg:block">Cart</span>
+                {cart.length > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-amber-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center leading-none">
+                    {cart.length}
+                  </span>
+                )}
+              </button>
+            </Link>
             {/* Account */}
             <div ref={accountRef} className="relative">
               <button
@@ -251,9 +250,9 @@ export default function Navbar() {
               className="relative p-2 rounded-xl text-gray-600 hover:bg-gray-100 transition-colors"
             >
               <ShoppingCart size={20} />
-              {cartCount > 0 && (
+              {cart.length > 0 && (
                 <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-amber-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center">
-                  {cartCount}
+                  {cart.length}
                 </span>
               )}
             </button>
